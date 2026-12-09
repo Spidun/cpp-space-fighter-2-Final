@@ -16,28 +16,28 @@ public:
 	{
 		m_pBackground = resourceManager.Load<Texture>("Textures\\MenuClouds.png");
 
-		Font::SetLoadSize(20, true);
-		Font* pFont = resourceManager.Load<Font>("Fonts\\Ethnocentric.ttf");
+		Font::SetLoadSize(40, true);
+		Font* pFont = resourceManager.Load<Font>("Fonts\\ColdCLassic.ttf");
 
 		SetDisplayCount(3);
 
 		MenuItem* level1 = new MenuItem("Level 1");
 		level1->SetPosition(Vector2(100, 250));
 		level1->SetFont(pFont);
-		level1->SetColor(Color::BLUE);
+		level1->SetColor(Color::BURLYWOOD);
 		level1->SetSelected(true);
 		AddMenuItem(level1);
 
 		MenuItem* level2 = new MenuItem("Level 2");
 		level2->SetPosition(Vector2(100, 300));
 		level2->SetFont(pFont);
-		level2->SetColor(Color::BLUE);
+		level2->SetColor(Color::BURLYWOOD);
 		AddMenuItem(level2);
 
 		MenuItem* back = new MenuItem("Back");
 		back->SetPosition(Vector2(100, 350));
 		back->SetFont(pFont);
-		back->SetColor(Color::BLUE);
+		back->SetColor(Color::BURLYWOOD);
 		AddMenuItem(back);
 
 		level1->SetOnSelect([this]() { StartLevel1(); });
@@ -54,7 +54,7 @@ public:
 		{
 			const bool isSelected = pItem->IsSelected();
 			pItem->SetAlpha(alpha);
-			pItem->SetColor(isSelected ? Color::WHITE : Color::BLUE);
+			pItem->SetColor(isSelected ? Color::WHITE : Color::ORANGERED);
 			pItem->SetTextOffset(isSelected ? Vector2::UNIT_X * offset : Vector2::ZERO);
 		}
 
@@ -117,8 +117,8 @@ void MainMenuScreen::LoadContent(ResourceManager& resourceManager)
 	// Create the menu items
 	const int COUNT = 2;
 	MenuItem *pItem;
-	Font::SetLoadSize(20, true);
-	Font *pFont = resourceManager.Load<Font>("Fonts\\Ethnocentric.ttf");
+	Font::SetLoadSize(40, true);
+	Font *pFont = resourceManager.Load<Font>("Fonts\\ColdCLassic.ttf");
 
 	SetDisplayCount(COUNT);
 
@@ -130,7 +130,7 @@ void MainMenuScreen::LoadContent(ResourceManager& resourceManager)
 		pItem = new MenuItem(text[i]);
 		pItem->SetPosition(Vector2(100, 100 + 50 * i));
 		pItem->SetFont(pFont);
-		pItem->SetColor(Color::BLUE);
+		pItem->SetColor(Color::BURLYWOOD);
 		pItem->SetSelected(i == 0);
 		AddMenuItem(pItem);
 	}
@@ -155,7 +155,7 @@ void MainMenuScreen::Update(const GameTime& gameTime)
 	{
 		pItem->SetAlpha(alpha);
 		isSelected = pItem->IsSelected();
-		pItem->SetColor(isSelected ? Color::WHITE : Color::BLUE);
+		pItem->SetColor(isSelected ? Color::WHITE : Color::BURLYWOOD);
 		pItem->SetTextOffset(isSelected ? Vector2::UNIT_X * offset : Vector2::ZERO);
 	}
 
