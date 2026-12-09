@@ -11,6 +11,14 @@ BioEnemyShip::BioEnemyShip()
 }
 
 
+HeavyEnemyShip::HeavyEnemyShip()
+{
+	SetSpeed(80);
+	SetMaxHitPoints(3);
+	SetCollisionRadius(35);
+}
+
+
 void BioEnemyShip::Update(const GameTime& gameTime)
 {
 	if (IsActive())

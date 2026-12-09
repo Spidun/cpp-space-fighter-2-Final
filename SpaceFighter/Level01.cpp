@@ -8,6 +8,7 @@ void Level01::LoadContent(ResourceManager& resourceManager)
 {
 	// Setup enemy ships
 	Texture *pTexture = resourceManager.Load<Texture>("Textures\\BioEnemyShip.png");
+	Texture *pHeavyTexture = resourceManager.Load<Texture>("Textures\\BioEnemyShipHeavy.png");
 
 	const int COUNT = 21;
 
@@ -43,6 +44,13 @@ void Level01::LoadContent(ResourceManager& resourceManager)
 		pEnemy->Initialize(position, (float)delay);
 		AddGameObject(pEnemy);
 	}
+
+	position.Set(Game::GetScreenWidth() * 0.5f, -pHeavyTexture->GetCenter().Y);
+	HeavyEnemyShip *pHeavyEnemy = new HeavyEnemyShip();
+	pHeavyEnemy->SetTexture(pHeavyTexture);
+	pHeavyEnemy->SetCurrentLevel(this);
+	pHeavyEnemy->Initialize(position, 8.0);
+	AddGameObject(pHeavyEnemy);
 
 	// Setup background
 	SetBackground(resourceManager.Load<Texture>("Textures\\Level01ForestClouds.png"));

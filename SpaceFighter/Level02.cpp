@@ -8,6 +8,7 @@ void Level02::LoadContent(ResourceManager& resourceManager)
 {
 	// Setup enemy ships
 	Texture* pTexture = resourceManager.Load<Texture>("Textures\\BioEnemyShip.png");
+	Texture* pHeavyTexture = resourceManager.Load<Texture>("Textures\\BioEnemyShipHeavy.png");
 
 	const int COUNT = 22;
 
@@ -43,6 +44,13 @@ void Level02::LoadContent(ResourceManager& resourceManager)
 		pEnemy->Initialize(position, (float)delay);
 		AddGameObject(pEnemy);
 	}
+
+	position.Set(Game::GetScreenWidth() * 0.5f, -pHeavyTexture->GetCenter().Y);
+	HeavyEnemyShip* pHeavyEnemy = new HeavyEnemyShip();
+	pHeavyEnemy->SetTexture(pHeavyTexture);
+	pHeavyEnemy->SetCurrentLevel(this);
+	pHeavyEnemy->Initialize(position, 8.0);
+	AddGameObject(pHeavyEnemy);
 
 	// Setup the scrolling city background
 	SetBackground(resourceManager.Load<Texture>("Textures\\Level02City.png"));

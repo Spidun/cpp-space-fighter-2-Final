@@ -31,3 +31,13 @@ private:
 	Texture *m_pTexture = nullptr;
 
 };
+
+
+class HeavyEnemyShip : public BioEnemyShip
+{
+
+public:
+
+	HeavyEnemyShip();
+
+};
