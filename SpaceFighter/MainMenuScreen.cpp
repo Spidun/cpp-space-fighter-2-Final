@@ -2,6 +2,90 @@
 #include "MainMenuScreen.h"
 #include "GameplayScreen.h"
 
+class LevelSelectScreen : public MenuScreen
+{
+public:
+	LevelSelectScreen()
+	{
+		SetTransitionInTime(0.5f);
+		SetTransitionOutTime(0.5f);
+		Show();
+	}
+
+	virtual void LoadContent(ResourceManager& resourceManager)
+	{
+		Font::SetLoadSize(20, true);
+		Font* pFont = resourceManager.Load<Font>("Fonts\\Ethnocentric.ttf");
+
+		SetDisplayCount(3);
+
+		MenuItem* level1 = new MenuItem("Level 1");
+		level1->SetPosition(Vector2(100, 250));
+		level1->SetFont(pFont);
+		level1->SetColor(Color::BLUE);
+		level1->SetSelected(true);
+		AddMenuItem(level1);
+
+		MenuItem* level2 = new MenuItem("Level 2");
+		level2->SetPosition(Vector2(100, 300));
+		level2->SetFont(pFont);
+		level2->SetColor(Color::BLUE);
+		AddMenuItem(level2);
+
+		MenuItem* back = new MenuItem("Back");
+		back->SetPosition(Vector2(100, 350));
+		back->SetFont(pFont);
+		back->SetColor(Color::BLUE);
+		AddMenuItem(back);
+
+		level1->SetOnSelect([this]() { StartLevel1(); });
+		level2->SetOnSelect([this]() { StartLevel2(); });
+		back->SetOnSelect([this]() { GoBack(); });
+	}
+
+	virtual void Update(const GameTime& gameTime)
+	{
+		const float alpha = GetAlpha();
+		const float offset = sinf(gameTime.GetTotalTime() * 10) * 5 + 5;
+
+		for (MenuItem* pItem : GetMenuItems())
+		{
+			const bool isSelected = pItem->IsSelected();
+			pItem->SetAlpha(alpha);
+			pItem->SetColor(isSelected ? Color::WHITE : Color::BLUE);
+			pItem->SetTextOffset(isSelected ? Vector2::UNIT_X * offset : Vector2::ZERO);
+		}
+
+		MenuScreen::Update(gameTime);
+	}
+
+	virtual void Draw(SpriteBatch& spriteBatch)
+	{
+		spriteBatch.Begin();
+		MenuScreen::Draw(spriteBatch);
+		spriteBatch.End();
+	}
+
+private:
+	void StartLevel1()
+	{
+		SetOnRemove([this]() { AddScreen(new GameplayScreen(0)); });
+		Exit();
+	}
+
+	void StartLevel2()
+	{
+		SetOnRemove([this]() { AddScreen(new GameplayScreen(1)); });
+		Exit();
+	}
+
+	void GoBack()
+	{
+		SetOnRemove([this]() { AddScreen(new MainMenuScreen()); });
+		Exit();
+	}
+};
+
 
 MainMenuScreen::MainMenuScreen()
 {
@@ -24,7 +108,7 @@ void MainMenuScreen::LoadContent(ResourceManager& resourceManager)
 	const int COUNT = 2;
 	MenuItem *pItem;
 	Font::SetLoadSize(20, true);
-	Font *pFont = resourceManager.Load<Font>("Fonts\\arial.ttf");
+	Font *pFont = resourceManager.Load<Font>("Fonts\\Ethnocentric.ttf");
 
 	SetDisplayCount(COUNT);
 
@@ -41,10 +125,9 @@ void MainMenuScreen::LoadContent(ResourceManager& resourceManager)
 		AddMenuItem(pItem);
 	}
 
-	// when "Start Game" is selected, replace the "SetRemoveCallback" delegate
-	// so that it doesn't quit the game (originally set in the constructor)
+
 	GetMenuItem(START_GAME)->SetOnSelect([this](){
-		SetOnRemove([this](){ AddScreen(new GameplayScreen()); });
+		SetOnRemove([this](){ AddScreen(new LevelSelectScreen()); });
 		Exit();
 	});
 
