@@ -37,6 +37,8 @@ public:
 private:
 	
 	Texture *m_pTexture = nullptr;
+	Texture *m_pBackground = nullptr;
+	Texture *m_pPlayerPlane = nullptr;
 
 	Vector2 m_texturePosition;
 

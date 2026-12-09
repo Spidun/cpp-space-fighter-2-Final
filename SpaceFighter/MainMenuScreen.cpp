@@ -14,6 +14,8 @@ public:
 
 	virtual void LoadContent(ResourceManager& resourceManager)
 	{
+		m_pBackground = resourceManager.Load<Texture>("Textures\\MenuClouds.png");
+
 		Font::SetLoadSize(20, true);
 		Font* pFont = resourceManager.Load<Font>("Fonts\\Ethnocentric.ttf");
 
@@ -62,11 +64,16 @@ public:
 	virtual void Draw(SpriteBatch& spriteBatch)
 	{
 		spriteBatch.Begin();
+		spriteBatch.Draw(m_pBackground, Vector2::ZERO, Color::WHITE * GetAlpha(), Vector2::ZERO,
+			Vector2((float)Game::GetScreenWidth() / m_pBackground->GetWidth(),
+				(float)Game::GetScreenHeight() / m_pBackground->GetHeight()));
 		MenuScreen::Draw(spriteBatch);
 		spriteBatch.End();
 	}
 
 private:
+	Texture* m_pBackground = nullptr;
+
 	void StartLevel1()
 	{
 		SetOnRemove([this]() { AddScreen(new GameplayScreen(0)); });
@@ -100,9 +107,12 @@ MainMenuScreen::MainMenuScreen()
 
 void MainMenuScreen::LoadContent(ResourceManager& resourceManager)
 {
+	m_pBackground = resourceManager.Load<Texture>("Textures\\MenuClouds.png");
+
 	// Logo
 	m_pTexture = resourceManager.Load<Texture>("Textures\\LogoCommand.png");
 	m_texturePosition = Game::GetScreenCenter() - Vector2::UNIT_Y * 150;
+	m_pPlayerPlane = resourceManager.Load<Texture>("Textures\\PlayerShip.png");
 
 	// Create the menu items
 	const int COUNT = 2;
@@ -155,7 +165,12 @@ void MainMenuScreen::Update(const GameTime& gameTime)
 void MainMenuScreen::Draw(SpriteBatch& spriteBatch)
 {
 	spriteBatch.Begin();
+	spriteBatch.Draw(m_pBackground, Vector2::ZERO, Color::WHITE * GetAlpha(), Vector2::ZERO,
+		Vector2((float)Game::GetScreenWidth() / m_pBackground->GetWidth(),
+			(float)Game::GetScreenHeight() / m_pBackground->GetHeight()));
 	spriteBatch.Draw(m_pTexture, m_texturePosition, Color::WHITE * GetAlpha(), m_pTexture->GetCenter());
+	spriteBatch.Draw(m_pPlayerPlane, Game::GetScreenCenter() + Vector2::UNIT_Y * 130,
+		Color::WHITE * GetAlpha(), m_pPlayerPlane->GetCenter(), Vector2(3, 3));
 	MenuScreen::Draw(spriteBatch);
 	spriteBatch.End();
 }
