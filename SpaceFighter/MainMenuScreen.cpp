@@ -67,6 +67,8 @@ public:
 		spriteBatch.Draw(m_pBackground, Vector2::ZERO, Color::WHITE * GetAlpha(), Vector2::ZERO,
 			Vector2((float)Game::GetScreenWidth() / m_pBackground->GetWidth(),
 				(float)Game::GetScreenHeight() / m_pBackground->GetHeight()));
+		spriteBatch.Draw(m_pBackground, Vector2(80, 235),
+			Color(0, 0, 0, 0.45f * GetAlpha()), Vector2::ZERO, Vector2(0.25f, 0.21f));
 		MenuScreen::Draw(spriteBatch);
 		spriteBatch.End();
 	}
@@ -171,6 +173,8 @@ void MainMenuScreen::Draw(SpriteBatch& spriteBatch)
 	spriteBatch.Draw(m_pTexture, m_texturePosition, Color::WHITE * GetAlpha(), m_pTexture->GetCenter());
 	spriteBatch.Draw(m_pPlayerPlane, Game::GetScreenCenter() + Vector2::UNIT_Y * 130,
 		Color::WHITE * GetAlpha(), m_pPlayerPlane->GetCenter(), Vector2(3, 3));
+	spriteBatch.Draw(m_pBackground, Vector2(80, 90),
+		Color(0, 0, 0, 0.45f * GetAlpha()), Vector2::ZERO, Vector2(0.25f, 0.15f));
 	MenuScreen::Draw(spriteBatch);
 	spriteBatch.End();
 }
