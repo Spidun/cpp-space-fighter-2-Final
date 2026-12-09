@@ -45,7 +45,8 @@ void Level01::LoadContent(ResourceManager& resourceManager)
 	}
 
 	// Setup background
-	SetBackground(resourceManager.Load<Texture>("Textures\\SpaceBackground01.png"));
+	SetBackground(resourceManager.Load<Texture>("Textures\\Level01ForestClouds.png"));
+	SetBackgroundScrollSpeed(45);
 
 	Level::LoadContent(resourceManager);
 }

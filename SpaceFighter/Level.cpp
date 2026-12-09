@@ -117,6 +117,15 @@ void Level::HandleInput(const InputState& input)
 
 void Level::Update(const GameTime& gameTime)
 {
+	if (m_pBackground && m_backgroundScrollSpeed > 0)
+	{
+		m_backgroundPosition.Y += m_backgroundScrollSpeed * gameTime.GetElapsedTime();
+		if (m_backgroundPosition.Y >= m_pBackground->GetHeight())
+		{
+			m_backgroundPosition.Y -= m_pBackground->GetHeight();
+		}
+	}
+
 	for (unsigned int i = 0; i < m_totalSectorCount; i++)
 	{
 		m_pSectors[i].clear();
@@ -239,7 +248,17 @@ void Level::Draw(SpriteBatch& spriteBatch)
 
 	const float alpha = GetGameplayScreen()->GetAlpha();
 
-	if (m_pBackground) spriteBatch.Draw(m_pBackground, Vector2::ZERO, Color::WHITE * alpha);
+	if (m_pBackground && m_backgroundScrollSpeed > 0)
+	{
+		Vector2 nextBackgroundPosition = m_backgroundPosition;
+		nextBackgroundPosition.Y -= m_pBackground->GetHeight();
+		spriteBatch.Draw(m_pBackground, m_backgroundPosition, Color::WHITE * alpha);
+		spriteBatch.Draw(m_pBackground, nextBackgroundPosition, Color::WHITE * alpha);
+	}
+	else if (m_pBackground)
+	{
+		spriteBatch.Draw(m_pBackground, Vector2::ZERO, Color::WHITE * alpha);
+	}
 
 	m_gameObjectIt = m_gameObjects.begin();
 	for (; m_gameObjectIt != m_gameObjects.end(); m_gameObjectIt++)

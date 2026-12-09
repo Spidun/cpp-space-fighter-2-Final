@@ -101,7 +101,7 @@ MainMenuScreen::MainMenuScreen()
 void MainMenuScreen::LoadContent(ResourceManager& resourceManager)
 {
 	// Logo
-	m_pTexture = resourceManager.Load<Texture>("Textures\\Logo.png");
+	m_pTexture = resourceManager.Load<Texture>("Textures\\LogoCommand.png");
 	m_texturePosition = Game::GetScreenCenter() - Vector2::UNIT_Y * 150;
 
 	// Create the menu items

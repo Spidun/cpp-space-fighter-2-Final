@@ -44,6 +44,10 @@ void Level02::LoadContent(ResourceManager& resourceManager)
 		AddGameObject(pEnemy);
 	}
 
+	// Setup the scrolling city background
+	SetBackground(resourceManager.Load<Texture>("Textures\\Level02City.png"));
+	SetBackgroundScrollSpeed(45);
+
 	Level::LoadContent(resourceManager);
 }
 

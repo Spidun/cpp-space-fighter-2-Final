@@ -61,6 +61,7 @@ public:
 	/** @brief Set the background texture for the level.
 		@param pBackground A pointer to the texture to use as the background. */
 	virtual void SetBackground(Texture* pBackground) { m_pBackground = pBackground; }
+	virtual void SetBackgroundScrollSpeed(const float speed) { m_backgroundScrollSpeed = speed; }
 
 	/** @brief Get the alpha value of the screen.
 		@return The alpha value of the screen. */
@@ -140,6 +141,8 @@ private:
 	AudioSample* m_pAudio = nullptr;
 
 	Texture* m_pBackground = nullptr;
+	Vector2 m_backgroundPosition = Vector2::ZERO;
+	float m_backgroundScrollSpeed = 0;
 
 	std::vector<GameObject*>* m_pSectors;
 
