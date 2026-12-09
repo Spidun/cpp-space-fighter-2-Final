@@ -44,6 +44,7 @@ public:
 		This object will be updated, rendered, and checked for collisions.
 		@param pGameObject A pointer to the game object to add. */
 	virtual void AddGameObject(GameObject* pGameObject) { m_gameObjects.push_back(pGameObject); }
+	virtual void AddPoints(const int points) { m_points += points; }
 
 	/** @brief Update the position of a game object within the level,
 		based on its collision sector (only objects within the same or adjacent sectors will be checked for collisions).
@@ -139,6 +140,8 @@ private:
 	GameplayScreen* m_pGameplayScreen = nullptr;
 
 	AudioSample* m_pAudio = nullptr;
+	Font* m_pScoreFont = nullptr;
+	int m_points = 0;
 
 	Texture* m_pBackground = nullptr;
 	Vector2 m_backgroundPosition = Vector2::ZERO;

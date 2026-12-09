@@ -33,6 +33,7 @@ public:
 	/** @brief Applies damage to the ship.
 		@param damage The amount of damage to apply. */
 	virtual void Hit(const float damage);
+	virtual int GetPointValue() const { return 50; }
 
 	/** @brief Gets the string representation of the enemy ship.
 		@return Returns the string "Enemy Ship". */
