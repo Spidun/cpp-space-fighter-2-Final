@@ -35,6 +35,8 @@ public:
 		@return The amount of damage the projectile will deal. */
 	virtual float GetDamage() const { return m_damage; }
 
+	virtual void SetDamage(const float damage) { m_damage = damage; }
+
 	/** @brief Get the string representation of the projectile.
 		@return The string representation of the projectile. */
 	virtual std::string ToString() const;
@@ -49,10 +51,6 @@ protected:
 	/** @brief Set the speed of the projectile.
 		@param speed The speed of the projectile. */
 	virtual void SetSpeed(const float speed) { m_speed = speed; }
-
-	/** @brief Set the amount of damage the projectile will deal.
-		@param damage The amount of damage the projectile will deal. */
-	virtual void SetDamage(const float damage) { m_damage = damage; }
 
 	/** @brief Set the direction of the projectile.
 		@param direction The direction of the projectile. */

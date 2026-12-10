@@ -11,7 +11,7 @@ public:
 
 	/** @brief Instantiate a blaster object.
 		@param isActive A flag to determine if the weapon is active. */
-	Blaster(const std::string &key) : Weapon(key) { }
+	Blaster(const std::string &key, bool isPlayer = true) : Weapon(key, isPlayer) { }
 	virtual ~Blaster() { }
 
 	/** @brief Update the blaster.
@@ -33,6 +33,8 @@ public:
 		@param seconds The number of seconds the blaster must wait between shots. */
 	virtual void SetCooldownSeconds(const float seconds) { m_cooldownSeconds = seconds; }
 
+	virtual void SetDamage(const float damage) { m_damage = damage; }
+
 	/** @brief Fire the blaster.
 		@param triggerType The type of trigger that fired the weapon.
 		@remark If the triggerType doesn't match that of the Blaster, the command will be ignored. */
@@ -43,6 +45,7 @@ private:
 
 	float m_cooldown = 0;
 	float m_cooldownSeconds = 0.35;
+	float m_damage = 1;
 
 
 };

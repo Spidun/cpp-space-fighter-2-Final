@@ -182,6 +182,7 @@
     <ClCompile Include="Level01.cpp" />
     <ClCompile Include="Level02.cpp" />
     <ClCompile Include="Main.cpp" />
+    <ClCompile Include="LevelSelectScreen.cpp" />
     <ClCompile Include="MainMenuScreen.cpp" />
     <ClCompile Include="PlayerShip.cpp" />
     <ClCompile Include="Projectile.cpp" />
@@ -207,6 +208,7 @@
     <ClInclude Include="Level.h" />
     <ClInclude Include="Level01.h" />
     <ClInclude Include="Level02.h" />
+    <ClInclude Include="LevelSelectScreen.h" />
     <ClInclude Include="MainMenuScreen.h" />
     <ClInclude Include="PlayerShip.h" />
     <ClInclude Include="Projectile.h" />

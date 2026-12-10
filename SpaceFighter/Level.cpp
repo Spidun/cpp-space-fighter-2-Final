@@ -22,6 +22,26 @@ void PlayerShootsEnemy(GameObject *pObject1, GameObject *pObject2)
 	pPlayerProjectile->Deactivate();
 }
 
+void EnemyShootsPlayer(GameObject *pObject1, GameObject *pObject2)
+{
+	PlayerShip *pPlayerShip;
+	Projectile *pEnemyProjectile;
+
+	if (pObject1->HasMask(CollisionType::Ship))
+	{
+		pPlayerShip = (PlayerShip *)pObject1;
+		pEnemyProjectile = (Projectile *)pObject2;
+	}
+	else
+	{
+		pPlayerShip = (PlayerShip *)pObject2;
+		pEnemyProjectile = (Projectile *)pObject1;
+	}
+
+	pPlayerShip->Hit(pEnemyProjectile->GetDamage());
+	pEnemyProjectile->Deactivate();
+}
+
 /** brief Callback function for when the player collides with an enemy. */
 void PlayerCollidesWithEnemy(GameObject *pObject1, GameObject *pObject2)
 {
@@ -70,10 +90,13 @@ Level::Level()
 	CollisionType playerShip = (CollisionType::Player | CollisionType::Ship);
 	CollisionType playerProjectile = (CollisionType::Player | CollisionType::Projectile);
 	CollisionType enemyShip = (CollisionType::Enemy | CollisionType::Ship);
+	CollisionType enemyProjectile = (CollisionType::Enemy | CollisionType::Projectile);
 
 	pC->AddNonCollisionType(playerShip, playerProjectile);
 	pC->AddCollisionType(playerProjectile, enemyShip, PlayerShootsEnemy);
 	pC->AddCollisionType(playerShip, enemyShip, PlayerCollidesWithEnemy);
+	pC->AddNonCollisionType(enemyShip, enemyProjectile);
+	pC->AddCollisionType(enemyProjectile, playerShip, EnemyShootsPlayer);
 }
 
 Level::~Level()

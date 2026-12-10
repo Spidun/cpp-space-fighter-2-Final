@@ -47,6 +47,8 @@ public:
 	
 	void AddPoints(int points) { m_points += points; }
 
+	std::vector<Projectile*>* GetProjectiles() { return &m_projectiles; }
+
 	/** @brief Update the position of a game object within the level,
 		based on its collision sector (only objects within the same or adjacent sectors will be checked for collisions).
 		@param pGameObject A pointer to the game object to update. */

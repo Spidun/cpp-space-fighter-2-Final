@@ -44,6 +44,9 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="LevelSelectScreen.cpp">
+      <Filter>Source Files\Screens</Filter>
+    </ClCompile>
     <ClCompile Include="MainMenuScreen.cpp">
       <Filter>Source Files\Screens</Filter>
     </ClCompile>
@@ -103,6 +106,9 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="LevelSelectScreen.h">
+      <Filter>Source Files\Screens</Filter>
+    </ClInclude>
     <ClInclude Include="MainMenuScreen.h">
       <Filter>Source Files\Screens</Filter>
     </ClInclude>

@@ -1,6 +1,7 @@
 
 #include "BioEnemyShip.h"
 #include "Level.h"
+#include "Blaster.h"
 
 
 BioEnemyShip::BioEnemyShip()
@@ -16,6 +17,9 @@ HeavyEnemyShip::HeavyEnemyShip()
 	SetSpeed(80);
 	SetMaxHitPoints(3);
 	SetCollisionRadius(35);
+
+	Blaster* pHeavyBlaster = (Blaster*)GetWeapon("Enemy Blaster");
+	if (pHeavyBlaster) pHeavyBlaster->SetDamage(2);
 }
 
 

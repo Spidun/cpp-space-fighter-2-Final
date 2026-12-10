@@ -28,7 +28,7 @@ public:
 	virtual void Initialize(const Vector2 position, const double delaySeconds);
 
 	/** @brief Fires a weapon from the enemy ship. */
-	virtual void Fire() { }
+	virtual void Fire();
 
 	/** @brief Applies damage to the ship.
 		@param damage The amount of damage to apply. */
@@ -58,6 +58,8 @@ private:
 	double m_delaySeconds = 0;
 
 	double m_activationSeconds = 0;
+
+	float m_fireTimer = 0;
 
 
 };

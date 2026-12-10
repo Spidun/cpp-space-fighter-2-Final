@@ -42,6 +42,8 @@ void Projectile::Draw(SpriteBatch& spriteBatch)
 void Projectile::Activate(const Vector2 &position, bool wasShotByPlayer)
 {
 	m_wasShotByPlayer = wasShotByPlayer;
+	if (wasShotByPlayer) SetDirection(Vector2(0, -1));
+	else SetDirection(Vector2(0, 1));
 	SetPosition(position);
 
 	GameObject::Activate();

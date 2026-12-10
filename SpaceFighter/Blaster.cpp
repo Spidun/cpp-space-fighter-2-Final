@@ -18,6 +18,7 @@ void Blaster::Fire(TriggerType triggerType)
 	AudioSample* pAudio = GetFireSound();
 	if (pAudio) pAudio->Play();
 
+	pProjectile->SetDamage(m_damage);
 	pProjectile->Activate(GetPosition(), IsAttachedToPlayer());
 	m_cooldown = m_cooldownSeconds;
 }
