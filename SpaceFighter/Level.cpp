@@ -25,21 +25,21 @@ void PlayerShootsEnemy(GameObject *pObject1, GameObject *pObject2)
 void EnemyShootsPlayer(GameObject *pObject1, GameObject *pObject2)
 {
 	PlayerShip *pPlayerShip;
-	Projectile *pEnemyProjectile;
+	Projectile *pProjectile;
 
 	if (pObject1->HasMask(CollisionType::Ship))
 	{
 		pPlayerShip = (PlayerShip *)pObject1;
-		pEnemyProjectile = (Projectile *)pObject2;
+		pProjectile = (Projectile *)pObject2;
 	}
 	else
 	{
 		pPlayerShip = (PlayerShip *)pObject2;
-		pEnemyProjectile = (Projectile *)pObject1;
+		pProjectile = (Projectile *)pObject1;
 	}
 
-	pPlayerShip->Hit(pEnemyProjectile->GetDamage());
-	pEnemyProjectile->Deactivate();
+	pPlayerShip->Hit(pProjectile->GetDamage());
+	pProjectile->Deactivate();
 }
 
 /** brief Callback function for when the player collides with an enemy. */
@@ -117,6 +117,7 @@ void Level::LoadContent(ResourceManager& resourceManager)
 
 	Font::SetLoadSize(40, true);
 	m_pScoreFont = resourceManager.Load<Font>("Fonts\\ariblk.ttf");
+	m_pHealthBar = resourceManager.Load<Texture>("Textures\\HealthBar.png");
 
 	m_pPlayerShip->LoadContent(resourceManager);
 
@@ -302,6 +303,16 @@ void Level::Draw(SpriteBatch& spriteBatch)
 
 	std::string scoreText = "Points: " + std::to_string(m_points);
 	spriteBatch.DrawString(m_pScoreFont, &scoreText, Vector2(20, 20), Color::WHITE);
+
+	float health = m_pPlayerShip->GetHealth();
+	if (health < 0) health = 0;
+
+	Color color = Color::LIME;
+	if (health <= 0.34f) color = Color::RED;
+	else if (health <= 0.67f) color = Color::YELLOW;
+
+	spriteBatch.Draw(m_pHealthBar, Vector2(20, 75), Color::GRAY);
+	spriteBatch.Draw(m_pHealthBar, Vector2(20, 75), color, Vector2::ZERO, Vector2(health, 1));
 
 	spriteBatch.End();
 

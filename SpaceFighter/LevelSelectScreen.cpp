@@ -67,12 +67,12 @@ void LevelSelectScreen::Update(const GameTime& gameTime)
 
 void LevelSelectScreen::Draw(SpriteBatch& spriteBatch)
 {
-	float screenWidth = (float)Game::GetScreenWidth();
-	float screenHeight = (float)Game::GetScreenHeight();
-	Vector2 backgroundScale(screenWidth / m_pBackground->GetWidth(), screenHeight / m_pBackground->GetHeight());
+	float width = (float)Game::GetScreenWidth();
+	float height = (float)Game::GetScreenHeight();
+	Vector2 scale(width / m_pBackground->GetWidth(), height / m_pBackground->GetHeight());
 
 	spriteBatch.Begin();
-	spriteBatch.Draw(m_pBackground, Vector2::ZERO, Color::WHITE * GetAlpha(), Vector2::ZERO, backgroundScale);
+	spriteBatch.Draw(m_pBackground, Vector2::ZERO, Color::WHITE * GetAlpha(), Vector2::ZERO, scale);
 	spriteBatch.Draw(m_pBackground, Vector2(80, 235), Color(0, 0, 0, 0.45f * GetAlpha()), Vector2::ZERO, Vector2(0.25f, 0.21f));
 	MenuScreen::Draw(spriteBatch);
 	spriteBatch.End();
@@ -80,12 +80,18 @@ void LevelSelectScreen::Draw(SpriteBatch& spriteBatch)
 
 void LevelSelectScreen::StartLevel1()
 {
+	al_stop_samples();
+	MainMenuScreen::s_musicOn = false;
+
 	SetOnRemove([this]() { AddScreen(new GameplayScreen(0)); });
 	Exit();
 }
 
 void LevelSelectScreen::StartLevel2()
 {
+	al_stop_samples();
+	MainMenuScreen::s_musicOn = false;
+
 	SetOnRemove([this]() { AddScreen(new GameplayScreen(1)); });
 	Exit();
 }

@@ -145,6 +145,7 @@ private:
 	AudioSample* m_pAudio = nullptr;
 	
 	Font* m_pScoreFont = nullptr;
+	Texture* m_pHealthBar = nullptr;
 	int m_points = 0;
 
 	Texture* m_pBackground = nullptr;

@@ -30,6 +30,8 @@ public:
 	/** @brief Fires a weapon from the enemy ship. */
 	virtual void Fire();
 
+	virtual void SetShootSound(AudioSample* pSound) { GetWeapon("Enemy Blaster")->SetFireSound(pSound); }
+
 	/** @brief Applies damage to the ship.
 		@param damage The amount of damage to apply. */
 	virtual void Hit(const float damage);
@@ -59,7 +61,7 @@ private:
 
 	double m_activationSeconds = 0;
 
-	float m_fireTimer = 0;
+	float m_shootTimer = 0;
 
 
 };

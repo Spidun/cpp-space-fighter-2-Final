@@ -18,8 +18,8 @@ HeavyEnemyShip::HeavyEnemyShip()
 	SetMaxHitPoints(3);
 	SetCollisionRadius(35);
 
-	Blaster* pHeavyBlaster = (Blaster*)GetWeapon("Enemy Blaster");
-	if (pHeavyBlaster) pHeavyBlaster->SetDamage(2);
+	Blaster* pBlaster = (Blaster*)GetWeapon("Enemy Blaster");
+	if (pBlaster) pBlaster->SetDamage(2);
 }
 
 

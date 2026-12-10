@@ -2,6 +2,9 @@
 #include "MainMenuScreen.h"
 #include "GameplayScreen.h"
 #include "LevelSelectScreen.h"
+#include "ControlsScreen.h"
+
+bool MainMenuScreen::s_musicOn = false;
 
 
 MainMenuScreen::MainMenuScreen()
@@ -17,6 +20,15 @@ MainMenuScreen::MainMenuScreen()
 
 void MainMenuScreen::LoadContent(ResourceManager& resourceManager)
 {
+	if (!s_musicOn)
+	{
+		AudioSample* pMusic = resourceManager.Load<AudioSample>("Audio\\Music\\AdvanceAustralia.ogg");
+		pMusic->SetLooping();
+		pMusic->SetVolume(0.5f);
+		pMusic->Play();
+		s_musicOn = true;
+	}
+
 	m_pBackground = resourceManager.Load<Texture>("Textures\\MenuClouds.png");
 
 	// Logo
@@ -25,15 +37,15 @@ void MainMenuScreen::LoadContent(ResourceManager& resourceManager)
 	m_pPlayerPlane = resourceManager.Load<Texture>("Textures\\PlayerShip.png");
 
 	// Create the menu items
-	const int COUNT = 2;
+	const int COUNT = 3;
 	MenuItem *pItem;
 	Font::SetLoadSize(40, true);
 	Font *pFont = resourceManager.Load<Font>("Fonts\\ColdCLassic.ttf");
 
 	SetDisplayCount(COUNT);
 
-	enum Items { START_GAME, QUIT };
-	std::string text[COUNT] = { "Start Game", "Quit" };
+	enum Items { START_GAME, CONTROLS, QUIT };
+	std::string text[COUNT] = { "Start Game", "Controls", "Quit" };
 
 	for (int i = 0; i < COUNT; i++)
 	{
@@ -48,6 +60,11 @@ void MainMenuScreen::LoadContent(ResourceManager& resourceManager)
 
 	GetMenuItem(START_GAME)->SetOnSelect([this](){
 		SetOnRemove([this](){ AddScreen(new LevelSelectScreen()); });
+		Exit();
+	});
+
+	GetMenuItem(CONTROLS)->SetOnSelect([this](){
+		SetOnRemove([this](){ AddScreen(new ControlsScreen()); });
 		Exit();
 	});
 
@@ -82,7 +99,7 @@ void MainMenuScreen::Draw(SpriteBatch& spriteBatch)
 	spriteBatch.Draw(m_pPlayerPlane, Game::GetScreenCenter() + Vector2::UNIT_Y * 130,
 		Color::WHITE * GetAlpha(), m_pPlayerPlane->GetCenter(), Vector2(3, 3));
 	spriteBatch.Draw(m_pBackground, Vector2(80, 90),
-		Color(0, 0, 0, 0.45f * GetAlpha()), Vector2::ZERO, Vector2(0.25f, 0.15f));
+		Color(0, 0, 0, 0.45f * GetAlpha()), Vector2::ZERO, Vector2(0.25f, 0.19f));
 	MenuScreen::Draw(spriteBatch);
 	spriteBatch.End();
 }

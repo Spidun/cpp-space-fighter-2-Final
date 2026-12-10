@@ -10,6 +10,12 @@ void Level01::LoadContent(ResourceManager& resourceManager)
 	Texture *pTexture = resourceManager.Load<Texture>("Textures\\BioEnemyShip.png");
 	Texture *pHeavyTexture = resourceManager.Load<Texture>("Textures\\BioEnemyShipHeavy.png");
 
+	AudioSample* pShootSound = resourceManager.Load<AudioSample>("Audio\\Effects\\EnemyGun.wav");
+	pShootSound->SetVolume(0.3f);
+
+	AudioSample* pHeavySound = resourceManager.Load<AudioSample>("Audio\\Effects\\HeavyGun.wav");
+	pHeavySound->SetVolume(0.5f);
+
 	const int COUNT = 21;
 
 	double xPositions[COUNT] =
@@ -40,6 +46,7 @@ void Level01::LoadContent(ResourceManager& resourceManager)
 
 		BioEnemyShip *pEnemy = new BioEnemyShip();
 		pEnemy->SetTexture(pTexture);
+		pEnemy->SetShootSound(pShootSound);
 		pEnemy->SetCurrentLevel(this);
 		pEnemy->Initialize(position, (float)delay);
 		AddGameObject(pEnemy);
@@ -48,6 +55,7 @@ void Level01::LoadContent(ResourceManager& resourceManager)
 	position.Set(Game::GetScreenWidth() * 0.5f, -pHeavyTexture->GetCenter().Y);
 	HeavyEnemyShip *pHeavyEnemy = new HeavyEnemyShip();
 	pHeavyEnemy->SetTexture(pHeavyTexture);
+	pHeavyEnemy->SetShootSound(pHeavySound);
 	pHeavyEnemy->SetCurrentLevel(this);
 	pHeavyEnemy->Initialize(position, 8.0);
 	AddGameObject(pHeavyEnemy);

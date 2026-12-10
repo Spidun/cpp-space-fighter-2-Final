@@ -33,6 +33,8 @@ public:
 		@return True if the game is quitting. */
 	virtual bool IsQuittingGame() { return m_isQuittingGame; }
 
+	static bool s_musicOn;
+
 
 private:
 	

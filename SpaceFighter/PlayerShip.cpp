@@ -9,9 +9,12 @@ void PlayerShip::LoadContent(ResourceManager& resourceManager)
 
 	m_pTexture = resourceManager.Load<Texture>("Textures\\PlayerShip.png");
 
-	AudioSample* pAudio = resourceManager.Load<AudioSample>("Audio\\Effects\\Laser.wav");
+	AudioSample* pAudio = resourceManager.Load<AudioSample>("Audio\\Effects\\PlayerGun.wav");
 	pAudio->SetVolume(0.5f);
 	GetWeapon("Main Blaster")->SetFireSound(pAudio);
+
+	m_pHitSound = resourceManager.Load<AudioSample>("Audio\\Effects\\Hit.wav");
+	m_pHitSound->SetVolume(0.7f);
 
 	SetPosition(Game::GetScreenCenter() + Vector2::UNIT_Y * 300);
 
@@ -129,4 +132,10 @@ Vector2 PlayerShip::GetHalfDimensions() const
 void PlayerShip::SetResponsiveness(const float responsiveness)
 {
 	m_responsiveness = Math::Clamp(0, 1, responsiveness);
+}
+
+void PlayerShip::Hit(const float damage)
+{
+	if (m_pHitSound) m_pHitSound->Play();
+	Ship::Hit(damage);
 }

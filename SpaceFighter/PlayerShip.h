@@ -55,6 +55,10 @@ public:
 		@param isConfined True to confine the player ship to the screen, false otherwise. */
 	virtual void ConfineToScreen(const bool isConfined = true) { m_isConfinedToScreen = isConfined; }
 
+	virtual float GetHealth() const { return GetHitPoints() / GetMaxHitPoints(); }
+
+	virtual void Hit(const float damage);
+
 
 protected:
 
@@ -81,5 +85,6 @@ private:
 	bool m_isConfinedToScreen = false;
 
 	Texture* m_pTexture = nullptr;
+	AudioSample* m_pHitSound = nullptr;
 
 };
