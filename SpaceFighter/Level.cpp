@@ -277,10 +277,8 @@ void Level::Draw(SpriteBatch& spriteBatch)
 		pGameObject->Draw(spriteBatch);
 	}
 
-	std::string pointsText = "Points: " + std::to_string(m_points);
-	float scoreY = (Game::GetScreenHeight() - m_pScoreFont->GetLineHeight()) / 2.0f;
-	spriteBatch.DrawString(m_pScoreFont, &pointsText, Vector2(40, scoreY), Color::WHITE * alpha);
-
+	std::string scoreText = "Points: " + std::to_string(m_points);
+	spriteBatch.DrawString(m_pScoreFont, &scoreText, Vector2(20, 20), Color::WHITE);
 
 	spriteBatch.End();
 

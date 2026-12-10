@@ -35,6 +35,7 @@ public:
 	virtual void Hit(const float damage);
 	virtual int GetPointValue() const { return 50; }
 
+
 	/** @brief Gets the string representation of the enemy ship.
 		@return Returns the string "Enemy Ship". */
 	virtual std::string ToString() const { return "Enemy Ship"; }
