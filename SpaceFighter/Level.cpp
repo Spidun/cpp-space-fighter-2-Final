@@ -15,6 +15,10 @@ void PlayerShootsEnemy(GameObject *pObject1, GameObject *pObject2)
 	EnemyShip *pEnemyShip = (EnemyShip *)((m) ? pObject1 : pObject2);
 	Projectile *pPlayerProjectile = (Projectile *)((!m) ? pObject1 : pObject2);
 	pEnemyShip->Hit(pPlayerProjectile->GetDamage());
+	if (!pEnemyShip->IsActive())
+	{
+		GameObject::GetCurrentLevel()->AddPoints(pEnemyShip->GetPointValue());
+	}
 	pPlayerProjectile->Deactivate();
 }
 
@@ -87,7 +91,13 @@ Level::~Level()
 
 void Level::LoadContent(ResourceManager& resourceManager)
 {
+
+	Font::SetLoadSize(40, true);
+	m_pScoreFont = resourceManager.Load<Font>("Fonts\\ColdCLassic.ttf");
+
 	m_pPlayerShip->LoadContent(resourceManager);
+
+
 
 	// Setup explosions if they haven't been already
 	Explosion* pExplosion;
@@ -266,6 +276,11 @@ void Level::Draw(SpriteBatch& spriteBatch)
 		GameObject *pGameObject = (*m_gameObjectIt);
 		pGameObject->Draw(spriteBatch);
 	}
+
+	std::string pointsText = "Points: " + std::to_string(m_points);
+	float scoreY = (Game::GetScreenHeight() - m_pScoreFont->GetLineHeight()) / 2.0f;
+	spriteBatch.DrawString(m_pScoreFont, &pointsText, Vector2(20, scoreY), Color::WHITE * alpha);
+
 
 	spriteBatch.End();
 

@@ -39,5 +39,6 @@ class HeavyEnemyShip : public BioEnemyShip
 public:
 
 	HeavyEnemyShip();
+	virtual int GetPointValue() const { return 100; }
 
 };
