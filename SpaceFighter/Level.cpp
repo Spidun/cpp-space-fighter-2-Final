@@ -93,7 +93,7 @@ void Level::LoadContent(ResourceManager& resourceManager)
 {
 
 	Font::SetLoadSize(40, true);
-	m_pScoreFont = resourceManager.Load<Font>("Fonts\\ColdCLassic.ttf");
+	m_pScoreFont = resourceManager.Load<Font>("Fonts\\ariblk.ttf");
 
 	m_pPlayerShip->LoadContent(resourceManager);
 
@@ -279,7 +279,7 @@ void Level::Draw(SpriteBatch& spriteBatch)
 
 	std::string pointsText = "Points: " + std::to_string(m_points);
 	float scoreY = (Game::GetScreenHeight() - m_pScoreFont->GetLineHeight()) / 2.0f;
-	spriteBatch.DrawString(m_pScoreFont, &pointsText, Vector2(20, scoreY), Color::WHITE * alpha);
+	spriteBatch.DrawString(m_pScoreFont, &pointsText, Vector2(40, scoreY), Color::WHITE * alpha);
 
 
 	spriteBatch.End();
